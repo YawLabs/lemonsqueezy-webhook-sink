@@ -4,6 +4,8 @@ All notable changes to `@yawlabs/lemonsqueezy-webhook-sink` are documented here.
 
 ## [Unreleased]
 
+## [0.2.5] -- 2026-11-29
+
 ### Changed
 
 - **README: LemonSqueezy is shutting down, and the README now says so.** LemonSqueezy stopped accepting new stores on 2026-11-16 and stops processing transactions, renewals included, on 2027-03-31 ([migration guide](https://docs.lemonsqueezy.com/migration)). The sink keeps working until then and nothing in `src/` changes. Its webhook contract was rechecked against the current docs on 2026-11-29 and still matches: HMAC-SHA256 hex digest of the raw body in `X-Signature`, `meta.event_name` in the body, success only on `200`, up to three retries with exponential backoff. The sink stores any `event_name` without an allow-list, so all 17 current event types, `customer_updated` and `affiliate_activated` included, need no code change.
