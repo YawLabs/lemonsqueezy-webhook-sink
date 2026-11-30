@@ -4,6 +4,8 @@ Durable webhook receiver for [LemonSqueezy](https://lemonsqueezy.com). Verifies 
 
 Designed to sit **in front of** your business logic — not to replace it.
 
+> **LemonSqueezy is shutting down.** It stopped accepting new stores on November 16, 2026 and stops processing transactions, subscription renewals included, on **March 31, 2027** ([LemonSqueezy migration guide](https://docs.lemonsqueezy.com/migration)). The guide does not say what happens to webhooks after that date, but with no transactions there is little left for this sink to receive. Until then it keeps working unchanged, and it is a record of what LemonSqueezy actually sent while you migrate: the guide says webhooks and API integrations do not redirect to the new provider, and the events already stored stay readable through `GET /events` after the cutover.
+
 ## Why this exists
 
 API writes against LemonSqueezy can succeed upstream and fail to deliver a response to you (timeouts, network partitions, crashes mid-ack). The canonical way to recover is to subscribe to webhooks and reconcile your local state against what LemonSqueezy actually observed. This service is the durable sink for that reconciliation loop.
