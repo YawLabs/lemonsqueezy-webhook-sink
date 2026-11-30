@@ -4,6 +4,14 @@ All notable changes to `@yawlabs/lemonsqueezy-webhook-sink` are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **README: LemonSqueezy is shutting down, and the README now says so.** LemonSqueezy stopped accepting new stores on 2026-11-16 and stops processing transactions, renewals included, on 2027-03-31 ([migration guide](https://docs.lemonsqueezy.com/migration)). The sink keeps working until then and nothing in `src/` changes. Its webhook contract was rechecked against the current docs on 2026-11-29 and still matches: HMAC-SHA256 hex digest of the raw body in `X-Signature`, `meta.event_name` in the body, success only on `200`, up to three retries with exponential backoff. The sink stores any `event_name` without an allow-list, so all 17 current event types, `customer_updated` and `affiliate_activated` included, need no code change.
+- **`better-sqlite3` moves from `^12.9.0` to `^13.2.0`.** 13.x is the first line built on N-API and ships prebuilt binaries inside the package, `win32-arm64` included, so `prebuild-install` and a per-Node-version rebuild are gone. Nothing changed in the API this server uses (`engines` is still `node >= 22`). This repo skips 13.1.0, which upstream marks as not viable because its Windows ARM64 build was broken.
+- **`hono` moves from `^4.13.18` to `^4.13.23` and `@hono/node-server` from `^2.1.7` to `^2.1.11`.** `npm audit` was already clean, and none of the advisories fixed in this range reach this server. hono's GHSA-656w-x92q-369m needs arbitrary HTTP method names (HTTP/2 or `method-override`), and this server is HTTP/1.1 with no `method-override`. GHSA-586x-c76g-h528 is in `except()` and GHSA-mhwf-w6q6-q58w is Bun-only. @hono/node-server's GHSA-8wcc-wqxr-28qp and GHSA-qhm2-7mpr-ghjp need the `websocket` option, which `serve()` is not given. The floors go up anyway so that a consumer cannot resolve an advised version.
+- **Toolchain: TypeScript `^6.0.3` -> `^7.0.2` (the native compiler), Biome `^2.4.13` -> `^2.6.9`, `@types/node` `^26.0.1` -> `^26.6.11`.** TypeScript 7 emits the same `.js` for `src/` as 6.0.3 (diffed file by file), and only the source maps differ. `biome.json` now uses `"$schema"` 2.6.9 and `"preset": "recommended"`, replacing the `"recommended": true` that Biome 2.6 deprecates. Do not run `biome migrate` for this change. In 2.6.9 it rewrites `"recommended": true` as `"preset": "none"`, which silently turns off every lint rule. That was measured: a file containing `debugger;` passes lint under `"none"` and fails under `"recommended"`.
+- Verified on these versions under Node 26.13.1 on Windows ARM64: `tsc --noEmit` is clean, all 85 tests pass across 8 suites, and the built server boots, answers `GET /healthz` with 200 and stores a signed `customer_updated` delivery.
+
 ## [0.2.4] -- 2026-11-11
 
 ### Security

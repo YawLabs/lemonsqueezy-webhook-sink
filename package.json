@@ -46,15 +46,15 @@
     "prepublishOnly": "npm run build && node --test-timeout=300000 --test dist/*.test.js"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.7",
-    "better-sqlite3": "^12.9.0",
-    "hono": "^4.13.18"
+    "@hono/node-server": "^2.1.11",
+    "better-sqlite3": "^13.2.0",
+    "hono": "^4.13.23"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.13",
+    "@biomejs/biome": "^2.6.9",
     "@types/better-sqlite3": "^7.6.11",
-    "@types/node": "^26.0.1",
-    "typescript": "^6.0.3"
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=22"
