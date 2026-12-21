@@ -4,6 +4,10 @@ All notable changes to `@yawlabs/lemonsqueezy-webhook-sink` are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **TypeScript `^7.0.2` -> `^7.1.2`** (devDependency; this repo has no oam launcher and no floor scripts). `tsc --noEmit` clean, `biome` lint clean, `npm run build` exit 0, all 85 tests pass across the suites.
+
 ## [0.2.5] -- 2026-11-29
 
 ### Changed
