@@ -4,6 +4,11 @@ All notable changes to `@yawlabs/lemonsqueezy-webhook-sink` are documented here.
 
 ## [Unreleased]
 
+## [0.2.7] -- 2026-12-23
+
+### Changed
+- Maintenance release; no changes since v0.2.6.
+
 ## [0.2.6] -- 2026-12-21
 
 ### Changed
